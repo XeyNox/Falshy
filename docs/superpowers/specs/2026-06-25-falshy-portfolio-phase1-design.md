@@ -112,14 +112,13 @@ Index : unique sur `slug` ; index sur `(published, sort_order)` pour la galerie.
 
 ## 7. Design system manga
 
-Esthétique reprise de la maquette initiale (`index.html`), transposée en composants React :
+Le design manga est **reconçu de zéro** au moment de l'implémentation (le prototype statique initial a été écarté car son rendu ne convenait pas). On garde la *direction* « planche de manga » mais l'exécution visuelle (palette, typographie, composition) fait l'objet d'une vraie passe de design dédiée, pas d'un portage.
 
-- **Identité :** bordures noires épaisses, ombres portées dures (`shadow-[8px_8px_0_0_#000]`), cases asymétriques (grille type planche), bulles de dialogue, lignes de vitesse, accents pastel (rose/jaune/bleu), titres en gras italique.
-- **Polices :** Inter (corps) ; une police d'accent display pour les titres (à confirmer au moment de l'implémentation, ex. une « shōnen » Google Fonts lisible).
-- **Composants de base :** `Panel` (case bordée), `SpeechBubble`, `MotionLines`, `Button`, `Heading`.
+- **Direction :** planche de bande dessinée — cases bordées, composition asymétrique, bulles de dialogue, sensation de mouvement. Le détail de la palette, des typographies et du « signature element » est défini lors d'une étape de design dédiée en début d'implémentation (exploration de plusieurs pistes avant de figer).
+- **Composants de base :** `Panel` (case bordée), `SpeechBubble`, `MotionLines`, `Button`, `Heading` — réutilisables et testables seuls.
 - **Accessibilité (plancher qualité) :** focus clavier visible, `prefers-reduced-motion` respecté pour toute animation, `alt` sur les images, contraste suffisant, responsive jusqu'au mobile (préfixes `sm: md: lg:`).
 
-> Note : la maquette `index.html` / `config.json` à la racine était un prototype statique à deux variantes (manga + goofy). Elle sert de référence visuelle pour la variante manga ; le code statique sera remplacé par le projet Next.js. La variante « goofy » est abandonnée.
+> Note : un prototype statique (`index.html` + `config.json`) avait été produit puis **supprimé** — son design n'a pas été retenu. Aucune partie n'est reprise ; le design manga repart d'une page blanche.
 
 ## 8. Stratégie de tests
 

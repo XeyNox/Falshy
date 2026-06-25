@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { getBySlug } from "@/lib/works";
+import { getPublishedBySlug } from "@/lib/works";
 import { publicImageUrl } from "@/lib/storage";
 import { Panel } from "@/components/manga/Panel";
 import { Heading } from "@/components/manga/Heading";
@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function WorkDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = await createClient();
-  const work = await getBySlug(c, slug);
+  const work = await getPublishedBySlug(c, slug);
   if (!work) notFound();
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6">

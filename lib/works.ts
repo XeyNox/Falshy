@@ -53,6 +53,20 @@ export async function getBySlug(c: SupabaseClient, slug: string): Promise<Work |
   return data as Work;
 }
 
+export async function getPublishedBySlug(c: SupabaseClient, slug: string): Promise<Work | null> {
+  const { data, error } = await c
+    .from("works")
+    .select(COLUMNS)
+    .eq("slug", slug)
+    .eq("published", true)
+    .single();
+  if (error) {
+    if (error.code === "PGRST116") return null;
+    throw new Error(error.message);
+  }
+  return data as Work;
+}
+
 export async function getById(c: SupabaseClient, id: string): Promise<Work | null> {
   const { data, error } = await c.from("works").select(COLUMNS).eq("id", id).single();
   if (error) {

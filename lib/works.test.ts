@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { listPublished, getBySlug, createWork } from "./works";
+import { listPublished, getBySlug, createWork, getPublishedBySlug } from "./works";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Minimal chainable query-builder mock that resolves to {data,error}.
@@ -41,6 +41,21 @@ describe("getBySlug", () => {
   it("throws on a non-not-found error", async () => {
     const c = mockClient({ data: null, error: { code: "XX000", message: "db down" } });
     await expect(getBySlug(c, "x")).rejects.toThrow("db down");
+  });
+});
+
+describe("getPublishedBySlug", () => {
+  it("filters to published rows", async () => {
+    const row = { id: "1", slug: "a", title: "A", image_path: "p",
+      description: null, category: null, published: true, sort_order: 0, created_at: "t" };
+    const c = mockClient({ data: row, error: null });
+    const out = await getPublishedBySlug(c, "a");
+    expect(c._builder.eq).toHaveBeenCalledWith("published", true);
+    expect(out).toEqual(row);
+  });
+  it("returns null when not found", async () => {
+    const c = mockClient({ data: null, error: { code: "PGRST116", message: "no rows" } });
+    expect(await getPublishedBySlug(c, "missing")).toBeNull();
   });
 });
 

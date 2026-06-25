@@ -6,6 +6,11 @@
    `service_role` key into `SUPABASE_SERVICE_ROLE_KEY` (server only).
 3. SQL Editor → paste `supabase/migrations/0001_init.sql` → Run.
 4. Authentication → Users → "Add user" → create Falshy's admin email + password.
-   (No public sign-up is enabled in Phase 1.)
-5. Authentication → Providers → Email: turn OFF "Confirm email" so the admin
+5. ⚠️ **IMPORTANT: Disable public sign-up.** Authentication → Settings → toggle OFF
+   "Enable sign-ups" (or disable email provider). **Why:** Phase 1 Row Level Security
+   policies grant full read/write access to ANY authenticated user (treats all as admin).
+   If public sign-up remains enabled, anyone can self-register and become admin. The
+   admin account must be the only account in the system. (Phase 3 will properly scope
+   access by role when visitor accounts are introduced.)
+6. Authentication → Providers → Email: turn OFF "Confirm email" so the admin
    can log in immediately (single trusted account).

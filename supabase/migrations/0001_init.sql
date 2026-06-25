@@ -22,6 +22,10 @@ create policy "public reads published works"
   on public.works for select
   using (published = true);
 
+-- WARNING: The following authenticated policies (read/write/delete) grant full access
+-- to ANY authenticated user — effectively treating every authenticated user as admin.
+-- This is safe ONLY while public sign-up is disabled (see docs/supabase-setup.md).
+-- Phase 3 MUST scope these policies by role/claim before visitor accounts are added.
 -- Authenticated admin can read everything (incl. drafts)
 create policy "admin reads all works"
   on public.works for select to authenticated

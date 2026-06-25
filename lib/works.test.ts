@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { listPublished, getBySlug, createWork, getPublishedBySlug } from "./works";
+import { listPublished, getBySlug, createWork, getPublishedBySlug, normalizeCategory } from "./works";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Minimal chainable query-builder mock that resolves to {data,error}.
@@ -56,6 +56,19 @@ describe("getPublishedBySlug", () => {
   it("returns null when not found", async () => {
     const c = mockClient({ data: null, error: { code: "PGRST116", message: "no rows" } });
     expect(await getPublishedBySlug(c, "missing")).toBeNull();
+  });
+});
+
+describe("normalizeCategory", () => {
+  it("keeps a known category", () => {
+    expect(normalizeCategory("Logos")).toBe("Logos");
+    expect(normalizeCategory("Scènes OBS")).toBe("Scènes OBS");
+  });
+  it("rejects unknown / empty / non-string values to null", () => {
+    expect(normalizeCategory("illu")).toBeNull();
+    expect(normalizeCategory("")).toBeNull();
+    expect(normalizeCategory(null)).toBeNull();
+    expect(normalizeCategory(42)).toBeNull();
   });
 });
 

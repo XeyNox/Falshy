@@ -9,10 +9,14 @@ const { guard, created, uploaded } = vi.hoisted(() => ({
 
 vi.mock("./actions-guard", () => ({ requireAdmin: guard }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn(async () => ({})) }));
-vi.mock("@/lib/works", () => ({
-  createWork: (...a: unknown[]) => created(...a),
-  slugExists: async () => false,
-}));
+vi.mock("@/lib/works", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/works")>();
+  return {
+    normalizeCategory: actual.normalizeCategory,
+    createWork: (...a: unknown[]) => created(...a),
+    slugExists: async () => false,
+  };
+});
 vi.mock("@/lib/storage", () => ({ uploadWorkImage: uploaded }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
@@ -30,12 +34,20 @@ function fd(entries: Record<string, string | File>) {
 describe("createWorkAction", () => {
   it("checks admin then creates with a generated slug", async () => {
     const file = new File(["x"], "Cover.png", { type: "image/png" });
-    await createWorkAction(fd({ title: "Mon Œuvre", description: "", category: "illu",
+    await createWorkAction(fd({ title: "Mon Œuvre", description: "", category: "Logos",
       published: "on", image: file }));
     expect(guard).toHaveBeenCalled();
     expect(created).toHaveBeenCalled();
     const arg = created.mock.calls[0][1];
     expect(arg.slug).toBe("mon-oeuvre");
     expect(arg.published).toBe(true);
+    expect(arg.category).toBe("Logos");
+  });
+
+  it("drops an unknown category to null", async () => {
+    const file = new File(["x"], "Cover.png", { type: "image/png" });
+    await createWorkAction(fd({ title: "X", description: "", category: "illu",
+      published: "on", image: file }));
+    expect(created.mock.calls[0][1].category).toBeNull();
   });
 });

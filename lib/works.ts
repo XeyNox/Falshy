@@ -1,5 +1,25 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+/** Allowed work categories — single source of truth for the form and server validation. */
+export const WORK_CATEGORIES = [
+  "Bannières",
+  "Logos",
+  "Émoticônes / Badges",
+  "Overlays",
+  "Scènes OBS",
+  "Miniatures Dessins",
+  "Miniatures Collages",
+] as const;
+
+export type WorkCategory = (typeof WORK_CATEGORIES)[number];
+
+/** Returns the value only if it is a known category, otherwise null. Never trust the form. */
+export function normalizeCategory(value: unknown): WorkCategory | null {
+  return (WORK_CATEGORIES as readonly string[]).includes(value as string)
+    ? (value as WorkCategory)
+    : null;
+}
+
 export interface Work {
   id: string;
   slug: string;

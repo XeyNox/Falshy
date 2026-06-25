@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { randomUUID } from "node:crypto";
 import { requireAdmin } from "./actions-guard";
 import { createClient } from "@/lib/supabase/server";
-import { createWork, updateWork, deleteWork, getById, slugExists } from "@/lib/works";
+import { createWork, updateWork, deleteWork, getById, slugExists, normalizeCategory } from "@/lib/works";
 import { uploadWorkImage, removeWorkImage } from "@/lib/storage";
 import { slugify, uniqueSlug } from "@/lib/slug";
 
@@ -21,7 +21,7 @@ export async function createWorkAction(formData: FormData) {
     slug,
     title,
     description: String(formData.get("description")) || null,
-    category: String(formData.get("category")) || null,
+    category: normalizeCategory(formData.get("category")),
     image_path,
     published: formData.get("published") === "on",
     sort_order: Number(formData.get("sort_order") ?? 0),
@@ -37,7 +37,7 @@ export async function updateWorkAction(id: string, formData: FormData) {
   const patch: Record<string, unknown> = {
     title: String(formData.get("title")),
     description: String(formData.get("description")) || null,
-    category: String(formData.get("category")) || null,
+    category: normalizeCategory(formData.get("category")),
     published: formData.get("published") === "on",
     sort_order: Number(formData.get("sort_order") ?? 0),
   };

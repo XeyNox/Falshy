@@ -1,4 +1,5 @@
 import type { Work } from "@/lib/works";
+import { WORK_CATEGORIES } from "@/lib/works";
 import { Button } from "@/components/manga/Button";
 
 export function WorkForm({
@@ -22,8 +23,13 @@ export function WorkForm({
       </label>
       <label className="flex flex-col gap-1 text-sm font-bold uppercase">
         Catégorie
-        <input name="category" defaultValue={work?.category ?? ""}
-               className="border-2 border-ink bg-white p-2" />
+        <select name="category" defaultValue={work?.category ?? ""}
+                className="border-2 border-ink bg-white p-2">
+          <option value="">— Aucune —</option>
+          {WORK_CATEGORIES.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
       </label>
       <label className="flex flex-col gap-1 text-sm font-bold uppercase">
         Ordre

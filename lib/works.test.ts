@@ -25,6 +25,7 @@ describe("listPublished", () => {
     const out = await listPublished(c);
     expect(c.from).toHaveBeenCalledWith("works");
     expect(out).toEqual(rows);
+    expect(c._builder.eq).toHaveBeenCalledWith("published", true);
   });
   it("throws on error", async () => {
     const c = mockClient({ data: null, error: { message: "boom" } });
@@ -36,6 +37,10 @@ describe("getBySlug", () => {
   it("returns null when not found", async () => {
     const c = mockClient({ data: null, error: { code: "PGRST116", message: "no rows" } });
     expect(await getBySlug(c, "missing")).toBeNull();
+  });
+  it("throws on a non-not-found error", async () => {
+    const c = mockClient({ data: null, error: { code: "XX000", message: "db down" } });
+    await expect(getBySlug(c, "x")).rejects.toThrow("db down");
   });
 });
 

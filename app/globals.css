@@ -1,26 +1,75 @@
+/* ============================================================================
+   FALSHY — Manga design system · Direction « ENCRE & TRAME » (Ink & Screentone)
+   ----------------------------------------------------------------------------
+   Subject : an ink illustrator's portfolio that should read like a printed
+   manga page (planche) — sumi ink on warm tankōbon paper, hard black gutters,
+   and a single bold spot color the way a Jump cover uses one ink.
+
+   We deliberately reject the rejected prototype's "black borders + pastel
+   pink/yellow" template, and the AI-default "cream + serif + terracotta".
+
+   PALETTE (5 named hex)
+     --color-ink     #15130E  warm sumi near-black (not pure #000) — borders, type
+     --color-paper   #F2ECDD  warm newsprint / tankōbon page — base surface
+     --color-accent  #E5443B  cinnabar / hanko-seal red — the single spot ink
+     --color-indigo  #20355E  Prussian indigo — secondary depth, ghost accents
+     --color-bone    #E4DAC4  darker paper — screentone dots & panel insets
+
+   TYPE (3 roles)
+     display : "Anton"      condensed heavy grotesque — shōnen title-logo impact
+     body    : "Inter"      neutral, highly legible reading face
+     utility : "Space Mono" typewritten editorial marks (panel #s, captions)
+
+   SIGNATURE DEVICE
+     SCREENTONE (halftone dots) rendered in CSS via radial-gradient — the actual
+     material of manga shading — paired with hard-offset black panel shadows and
+     a chunky asymmetric gutter rhythm. Boldness is spent here; everything else
+     stays quiet and disciplined.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #15130e;
+  --color-paper: #f2ecdd;
+  --color-accent: #e5443b;
+  --color-indigo: #20355e;
+  --color-bone: #e4dac4;
+
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Screentone signature — a halftone dot field built from radial dots.
+   Use as a utility on any surface; the body carries a whisper-faint version so
+   the whole page feels printed without harming readability. */
+@utility screentone {
+  background-image: radial-gradient(var(--color-ink) 1.1px, transparent 1.2px);
+  background-size: 6px 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    /* manga is a fixed printed page — no auto dark theme */
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    /* faint screentone wash over the paper */
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-ink) 5%, transparent) 1px,
+      transparent 1.4px
+    );
+    background-size: 7px 7px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
 }

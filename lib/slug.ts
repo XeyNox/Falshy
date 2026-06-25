@@ -1,5 +1,9 @@
 export function slugify(input: string): string {
   const slug = input
+    // Expand ligatures/digraphs before NFD so they don't get stripped
+    .replace(/[Œœ]/g, "oe")
+    .replace(/[Ææ]/g, "ae")
+    .replace(/[ẞß]/g, "ss")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()

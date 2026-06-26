@@ -8,4 +8,9 @@ describe("Header", () => {
     expect(screen.getByText("Falshy")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /portfolio/i })).toHaveAttribute("href", "/work");
   });
+
+  it("shows admin login link", () => {
+    render(<Header />);
+    expect(screen.getByRole("link", { name: /connexion/i })).toHaveAttribute("href", "/admin/login");
+  });
 });

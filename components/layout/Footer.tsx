@@ -1,5 +1,5 @@
 const ICONS = [
-  { name: "github", href: "https://github.com/" },
+  { name: "github", href: "https://github.com/XeyNox" },
   { name: "twitter", href: "https://twitter.com/" },
   { name: "linkedin", href: "https://www.linkedin.com/" },
 ];

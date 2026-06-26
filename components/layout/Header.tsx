@@ -9,6 +9,7 @@ export function Header() {
         </Link>
         <nav className="flex gap-4 text-sm font-bold uppercase tracking-wider">
           <Link href="/work" className="hover:text-accent">Portfolio</Link>
+          <Link href="/admin/login" className="hover:text-accent">Connexion</Link>
         </nav>
       </div>
     </header>
